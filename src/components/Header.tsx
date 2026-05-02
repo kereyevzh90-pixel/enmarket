@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 
 export default function Header() {
   const { totalItems } = useCart();
+  const { user } = useAuth();
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
@@ -14,6 +16,11 @@ export default function Header() {
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
           <Link to="/" className="hover:text-indigo-600 transition-colors">Главная</Link>
           <Link to="/catalog" className="hover:text-indigo-600 transition-colors">Каталог</Link>
+          {user ? (
+            <Link to="/dashboard" className="hover:text-indigo-600 transition-colors">Мой кабинет</Link>
+          ) : (
+            <Link to="/auth" className="hover:text-indigo-600 transition-colors">Продавцам</Link>
+          )}
         </nav>
 
         <Link
